@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 export default function Page() {
   const [num, setNum] = useState(0);
   useEffect(() => {
-    if(num < 10) alert("num is less than 10");
+    if(num ==10) alert("num is less than 10");
   }, [num]);
   
   
