@@ -1,6 +1,10 @@
 "use client";
 import { useForm } from "react-hook-form";
+import { IsEmail } from "class-validator";
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
+
 export class LoginDto {
+  @IsEmail({}, { message: "Email lekh na bhai" })
   email: string = "";
 }
 export default function Page() {
@@ -12,6 +16,7 @@ export default function Page() {
     defaultValues: {
       email: "",
     },
+    resolver: classValidatorResolver(LoginDto),
   });
   const onSubmit = (data: LoginDto) => {
     alert(`Submitted email: ${data.email}`);
@@ -21,7 +26,7 @@ export default function Page() {
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2">
         <input
           type="email"
-          {...register("email", { required: "Email is required" })}
+          {...register("email", { required: "Email lekh na bhai" })}
           placeholder="Enter your email"
           className="border p-2"
         />
@@ -34,3 +39,12 @@ export default function Page() {
       </form>
     </div>
   );}
+
+
+
+
+  //create a register form
+  //implement validation using class-validator and react-hook-form
+  // attribute -> email. username, pw
+  // userForm, classValdator Form, isemail. lenght, matches
+  // page : localhost:3005/example/state/register
